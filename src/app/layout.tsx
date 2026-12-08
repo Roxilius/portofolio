@@ -76,6 +76,10 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
   category: "technology",
+  verification: {
+    // Google Search Console ownership (HTML tag method).
+    google: "x2MZCDgzlqkB5r5rZv1i1d49Mpq_GhwHaS7UH4aaKrQ",
+  },
 };
 
 export const viewport: Viewport = {
