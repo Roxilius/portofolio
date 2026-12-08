@@ -1,12 +1,61 @@
-# React + Vite
+# Fajri Khairan Masti — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS 4**, **shadcn/ui** and **Framer Motion**. The page is statically rendered, so all content and SEO metadata are in the HTML.
 
-Currently, two official plugins are available:
+## Getting started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000
+```
 
-## Expanding the ESLint configuration
+| Script           | What it does                         |
+| ---------------- | ------------------------------------ |
+| `pnpm dev`       | Start the dev server                 |
+| `pnpm build`     | Production build                     |
+| `pnpm start`     | Serve the production build           |
+| `pnpm lint`      | ESLint (next/core-web-vitals + TS)   |
+| `pnpm typecheck` | TypeScript, no emit                  |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Environment
+
+Copy `.env.example` to `.env.local` and set:
+
+| Variable               | Purpose                                                                 |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Production URL, used for canonical URL, Open Graph, sitemap and robots. |
+
+On Vercel, `VERCEL_PROJECT_PRODUCTION_URL` is used automatically when `NEXT_PUBLIC_SITE_URL` is not set.
+
+## Editing content
+
+All copy lives in `src/data/`. Components never hold content.
+
+| File                         | Section                                  |
+| ---------------------------- | ---------------------------------------- |
+| `src/data/profile.ts`        | Hero, About, metrics, socials, email, SEO description |
+| `src/data/experience.ts`     | Experience                               |
+| `src/data/skills.ts`         | Stack                                    |
+| `src/data/projects.ts`       | Projects (screenshots go in `src/assets/`) |
+| `src/data/education.ts`      | Education and Mentoring                  |
+| `src/data/certifications.ts` | Certifications                           |
+
+Section order, numbering and navbar links are defined in `src/lib/sections.ts`.
+
+## Project structure
+
+```
+src/
+  app/           layout (metadata, fonts, JSON-LD), page, OG image, icon, sitemap, robots
+  components/
+    ui/          shadcn/ui components
+    sections/    one file per page section
+    motion/      Reveal (fade-in) and Parallax wrappers
+  data/          content
+  lib/           helpers (site URL, sections, cn)
+  assets/        images imported through next/image
+```
+
+## Deploy
+
+Push to GitHub and import the repository in Vercel. Set `NEXT_PUBLIC_SITE_URL` once the production domain is known.
