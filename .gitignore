@@ -9,9 +9,18 @@ lerna-debug.log*
 
 node_modules
 .env
+.env*.local
 dist
 dist-ssr
 *.local
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
 
 # Editor directories and files
 .vscode/*
